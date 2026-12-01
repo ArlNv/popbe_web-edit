@@ -12,6 +12,7 @@
     .kg-card{height:100%;border:1px solid #e6eef7;border-radius:18px;overflow:hidden;background:white;box-shadow:0 12px 32px #0f172a0d;transition:transform .2s}.kg-card:hover{transform:translateY(-4px)}
     .kg-card img{width:100%;height:230px;object-fit:cover;background:#eef2ff}.kg-card-body{padding:1.3rem}.kg-card h3{font-family:Georgia,serif;font-size:1.3rem}.kg-pill{background:#eef2ff;color:#1d4ed8;border-radius:999px;padding:.3rem .7rem;font-size:.78rem;font-weight:700}
     .kg-link{color:#1d4ed8;font-weight:700;text-decoration:none}.kg-link:hover{color:#0ea5e9;text-decoration:underline}.kg-maker{height:100%;border-radius:16px;background:#fff;overflow:hidden;border:1px solid #e6eef7;box-shadow:0 12px 32px #0f172a0d}.kg-maker-photo{width:100%;height:220px;object-fit:cover;background:#eef2ff}.kg-maker-placeholder{height:220px;display:grid;place-items:center;background:linear-gradient(135deg,#1e3a8a,#0ea5e9);color:#dbeafe;font-size:3.5rem}.kg-maker-body{padding:1.4rem}
+    .kg-maker{position:relative;transition:transform .2s,box-shadow .2s}.kg-maker:hover{transform:translateY(-3px);box-shadow:0 16px 36px #0f172a18}.kg-maker-detail-link{position:absolute;inset:0;z-index:1;border-radius:inherit}.kg-maker-detail-link:focus-visible{outline:3px solid #2563eb;outline-offset:-4px}.kg-maker-photo,.kg-maker-placeholder{height:185px}.kg-maker-placeholder{font-size:3rem}.kg-maker-body{padding:1.1rem}.kg-maker-body .kg-maker-contact{position:relative;z-index:2}
     .kg-topic{padding:1.4rem;height:100%;background:#fff;border:1px solid #e6eef7;border-radius:16px}.kg-topic i{font-size:1.3rem;color:#2563eb}.kg-topic h3{font-family:Georgia,serif;font-size:1.25rem;margin:.8rem 0}.kg-topic p{color:#64748b;line-height:1.7;margin:0}
     .kg-quote{background:linear-gradient(145deg,#0f172a,#2563eb);color:#eff6ff;border-radius:20px;padding:2rem;font-family:Georgia,serif;font-size:1.35rem}
     .kg-reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:var(--kg-delay,0ms)}.kg-reveal.is-visible{opacity:1;transform:translateY(0)}
@@ -51,14 +52,15 @@
         <div class="container"><span class="kg-kicker" style="color:#2563eb">Di balik setiap karya</span><h2 class="kg-heading mt-2">Direktori pengrajin</h2><p class="kg-lead mb-4">Temukan dan hubungi para pengrajin untuk mengenal karya mereka lebih dekat.</p>
             <div class="row g-4">
                 @forelse($artisans as $artisan)
-                    <div class="col-md-6 kg-reveal" style="--kg-delay:{{ ($loop->index % 2) * 120 }}ms"><article class="kg-maker">
+                    <div class="col-sm-6 col-lg-4 kg-reveal" style="--kg-delay:{{ ($loop->index % 3) * 100 }}ms"><article class="kg-maker">
                         @php($waPhone = preg_replace('/\D+/', '', $artisan->phone ?? ''))
                         @if(str_starts_with($waPhone, '0')) @php($waPhone = '62'.substr($waPhone, 1)) @endif
+                        <a class="kg-maker-detail-link" href="{{ route('kerawang.artisans.show', $artisan) }}" aria-label="Lihat profil dan produk {{ $artisan->name }}"></a>
                         @if($artisan->image_path)<img class="kg-maker-photo" src="{{ asset('storage/'.$artisan->image_path) }}" alt="Foto {{ $artisan->name }}" loading="lazy">@else<div class="kg-maker-placeholder"><i class="fas fa-user"></i></div>@endif
                         <div class="kg-maker-body"><h3 class="h5 fw-bold">{{ $artisan->name }}</h3>@if($artisan->location)<p class="text-secondary mb-2"><i class="fas fa-location-dot me-2"></i>{{ $artisan->location }}</p>@endif
                         @if($artisan->description)<p class="text-secondary">{{ $artisan->description }}</p>@endif
-                        @if($artisan->phone)<a class="kg-link d-block mb-1" href="https://wa.me/{{ $waPhone }}" target="_blank" rel="noopener"><i class="fab fa-whatsapp me-2"></i>{{ $artisan->phone }}</a>@endif
-                        @if($artisan->email)<a class="kg-link" href="mailto:{{ $artisan->email }}"><i class="fas fa-envelope me-2"></i>{{ $artisan->email }}</a>@endif</div>
+                        @if($artisan->phone)<a class="kg-link kg-maker-contact d-block mb-1" href="https://wa.me/{{ $waPhone }}" target="_blank" rel="noopener"><i class="fab fa-whatsapp me-2"></i>{{ $artisan->phone }}</a>@endif
+                        @if($artisan->email)<a class="kg-link kg-maker-contact" href="mailto:{{ $artisan->email }}"><i class="fas fa-envelope me-2"></i>{{ $artisan->email }}</a>@endif</div>
                     </article></div>
                 @empty
                     <div class="col-12"><div class="p-5 text-center rounded-4" style="background:#eef2ff;color:#64748b">Direktori pengrajin akan segera tersedia.</div></div>

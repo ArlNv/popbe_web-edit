@@ -12,4 +12,10 @@ class KerawangArtisan extends Model
     {
         return ['is_active' => 'boolean'];
     }
+
+    public function products()
+    {
+        return $this->belongsToMany(KerawangProduct::class, 'artisan_product', 'artisan_id', 'product_id')
+            ->withTimestamps();
+    }
 }

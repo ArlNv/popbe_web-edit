@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\LandingStandingController;
 use App\Http\Controllers\Admin\LandingNewsController;
 use App\Http\Controllers\Admin\LandingGalleryController;
 use App\Http\Controllers\Admin\LandingStatController;
+use App\Http\Controllers\Admin\KerawangContentController;
 use App\Http\Controllers\Peserta\PesertaDashboardController;
 use App\Http\Controllers\Peserta\PesertaProfileController;
 use App\Http\Controllers\Peserta\FitnessActivityController;
@@ -33,6 +34,7 @@ use App\Http\Controllers\KerawangController;
 Route::get('/', [LandingPageController::class, 'index'])->name('landing');
 Route::get('kerawang-gayo', [KerawangController::class, 'index'])->name('kerawang.index');
 Route::get('kerawang-gayo/katalog/{product}', [KerawangController::class, 'show'])->name('kerawang.products.show');
+Route::get('kerawang-gayo/pengrajin/{artisan}', [KerawangController::class, 'artisan'])->name('kerawang.artisans.show');
 
 // Authentication
 Route::get('login', [AuthController::class, 'showLoginForm'])->name('login');
@@ -45,6 +47,19 @@ Route::post('logout/peserta', [AuthController::class, 'logoutPeserta'])->name('l
 // Admin Routes
 Route::middleware(['auth:admin', 'admin'])->prefix('admin')->group(function () {
     Route::get('/', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+
+    Route::get('kerawang/products', [KerawangContentController::class, 'products'])->name('admin.kerawang.products.index');
+    Route::get('kerawang/products/create', [KerawangContentController::class, 'createProduct'])->name('admin.kerawang.products.create');
+    Route::post('kerawang/products', [KerawangContentController::class, 'storeProduct'])->name('admin.kerawang.products.store');
+    Route::get('kerawang/products/{product}/edit', [KerawangContentController::class, 'editProduct'])->name('admin.kerawang.products.edit');
+    Route::put('kerawang/products/{product}', [KerawangContentController::class, 'updateProduct'])->name('admin.kerawang.products.update');
+    Route::delete('kerawang/products/{product}', [KerawangContentController::class, 'destroyProduct'])->name('admin.kerawang.products.destroy');
+    Route::get('kerawang/artisans', [KerawangContentController::class, 'artisans'])->name('admin.kerawang.artisans.index');
+    Route::get('kerawang/artisans/create', [KerawangContentController::class, 'createArtisan'])->name('admin.kerawang.artisans.create');
+    Route::post('kerawang/artisans', [KerawangContentController::class, 'storeArtisan'])->name('admin.kerawang.artisans.store');
+    Route::get('kerawang/artisans/{artisan}/edit', [KerawangContentController::class, 'editArtisan'])->name('admin.kerawang.artisans.edit');
+    Route::put('kerawang/artisans/{artisan}', [KerawangContentController::class, 'updateArtisan'])->name('admin.kerawang.artisans.update');
+    Route::delete('kerawang/artisans/{artisan}', [KerawangContentController::class, 'destroyArtisan'])->name('admin.kerawang.artisans.destroy');
     
     // Peserta Management
     Route::resource('peserta', PesertaManagementController::class, [

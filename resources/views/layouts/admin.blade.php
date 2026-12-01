@@ -505,6 +505,14 @@
                     <i class="fas fa-globe"></i>
                     <span>Konten Landing</span>
                 </a>
+                <a href="{{ route('admin.kerawang.products.index') }}"
+                   class="menu-item {{ request()->routeIs('admin.kerawang.products.*') ? 'active' : '' }}">
+                    <i class="fas fa-shirt"></i><span>Katalog Kerawang</span>
+                </a>
+                <a href="{{ route('admin.kerawang.artisans.index') }}"
+                   class="menu-item {{ request()->routeIs('admin.kerawang.artisans.*') ? 'active' : '' }}">
+                    <i class="fas fa-user-group"></i><span>Direktori Pengrajin</span>
+                </a>
             </div>
         </nav>
     </aside>

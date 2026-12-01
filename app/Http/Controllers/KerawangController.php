@@ -21,4 +21,13 @@ class KerawangController extends Controller
 
         return view('kerawang.show', compact('product'));
     }
+
+    public function artisan(KerawangArtisan $artisan)
+    {
+        abort_unless($artisan->is_active, 404);
+
+        $artisan->load(['products' => fn ($query) => $query->where('is_active', true)->latest()]);
+
+        return view('kerawang.artisan', compact('artisan'));
+    }
 }
