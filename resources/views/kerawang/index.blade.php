@@ -3,13 +3,15 @@
 @section('content')
 <style>
     .kg-page{--kg-ink:#0f172a;--kg-blue:#2563eb;--kg-cyan:#0ea5e9;--kg-muted:#64748b;--kg-border:#e6eef7;color:var(--kg-ink);margin:-24px 0 0;font-family:inherit;background:#f5f7fb}
-    .kg-hero{min-height:560px;display:flex;align-items:center;position:relative;overflow:hidden;color:white;background:linear-gradient(90deg,rgba(15,23,42,.88),rgba(30,58,138,.64)),url('https://cdn.antaranews.com/cache/730x487/2019/03/01/Kain-Motif-Kerawang-Gayo-010319-Irp-1.jpg') center/cover,#1e3a8a}
+    .kg-hero{min-height:560px;display:flex;align-items:center;position:relative;overflow:hidden;color:white;background:linear-gradient(90deg,rgba(15,23,42,.88),rgba(30,58,138,.64)),url('{{ asset('images/kerawang-banner.jfif') }}') center/cover,#1e3a8a}
     .kg-hero:after{content:"";position:absolute;inset:0;opacity:.17;background-image:repeating-linear-gradient(45deg,transparent 0 20px,#7dd3fc 21px 23px,transparent 24px 44px),repeating-linear-gradient(-45deg,transparent 0 20px,#60a5fa 21px 23px,transparent 24px 44px);mask-image:linear-gradient(90deg,transparent 35%,black)}
     .kg-hero .container{position:relative;z-index:1;padding-top:5rem;padding-bottom:5rem}.kg-kicker{text-transform:uppercase;letter-spacing:.18em;color:#bfdbfe;font-size:.75rem;font-weight:700}
+    .kg-logo-strip{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-bottom:24px}.kg-logo-img{max-height:48px;background:rgba(255,255,255,.9);border:1px solid #e5e7eb;border-radius:999px;padding:8px 14px;box-shadow:0 10px 24px rgba(15,23,42,.12);backdrop-filter:blur(6px)}
     .kg-hero h1{font-family:Georgia,serif;font-size:clamp(2.8rem,6vw,5.3rem);max-width:760px;line-height:1.05;margin:1rem 0}.kg-hero p{max-width:590px;color:#eff6ff;font-size:1.08rem;line-height:1.8}
     .kg-btn{display:inline-block;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;text-decoration:none;border-radius:999px;padding:.85rem 1.4rem;font-weight:700;box-shadow:0 8px 24px #0f172a33}.kg-btn:hover{background:linear-gradient(135deg,#1d4ed8,#0284c7);color:white}
     .kg-section{padding:5rem 0;scroll-margin-top:90px}.kg-section:nth-of-type(even){background:#eef2ff}.kg-heading{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3rem);color:#0f172a}.kg-lead{max-width:700px;color:#64748b;line-height:1.8}
     .kg-card{height:100%;border:1px solid #e6eef7;border-radius:18px;overflow:hidden;background:white;box-shadow:0 12px 32px #0f172a0d;transition:transform .2s}.kg-card:hover{transform:translateY(-4px)}
+    .kg-card{position:relative}.kg-card-detail-link{position:absolute;inset:0;z-index:1;border-radius:inherit}.kg-card-detail-link:focus-visible{outline:3px solid #2563eb;outline-offset:-4px}
     .kg-card img{width:100%;height:230px;object-fit:cover;background:#eef2ff}.kg-card-body{padding:1.3rem}.kg-card h3{font-family:Georgia,serif;font-size:1.3rem}.kg-pill{background:#eef2ff;color:#1d4ed8;border-radius:999px;padding:.3rem .7rem;font-size:.78rem;font-weight:700}
     .kg-link{color:#1d4ed8;font-weight:700;text-decoration:none}.kg-link:hover{color:#0ea5e9;text-decoration:underline}.kg-maker{height:100%;border-radius:16px;background:#fff;overflow:hidden;border:1px solid #e6eef7;box-shadow:0 12px 32px #0f172a0d}.kg-maker-photo{width:100%;height:220px;object-fit:cover;background:#eef2ff}.kg-maker-placeholder{height:220px;display:grid;place-items:center;background:linear-gradient(135deg,#1e3a8a,#0ea5e9);color:#dbeafe;font-size:3.5rem}.kg-maker-body{padding:1.4rem}
     .kg-maker{position:relative;transition:transform .2s,box-shadow .2s}.kg-maker:hover{transform:translateY(-3px);box-shadow:0 16px 36px #0f172a18}.kg-maker-detail-link{position:absolute;inset:0;z-index:1;border-radius:inherit}.kg-maker-detail-link:focus-visible{outline:3px solid #2563eb;outline-offset:-4px}.kg-maker-photo,.kg-maker-placeholder{height:185px}.kg-maker-placeholder{font-size:3rem}.kg-maker-body{padding:1.1rem}.kg-maker-body .kg-maker-contact{position:relative;z-index:2}
@@ -24,11 +26,18 @@
 <div class="kg-page">
     <section class="kg-hero" id="beranda">
         <div class="container">
+            <div class="kg-logo-strip">
+                <img class="kg-logo-img" src="{{ asset('images/logos/IACBE-Member-with-Accredited-Programs-New-Logo-2024.png') }}" alt="IACBE">
+                <img class="kg-logo-img" src="{{ asset('images/logos/logo-bima-21.09.2022.11.56.32.png') }}" alt="BiMA">
+                <img class="kg-logo-img" src="{{ asset('images/logos/diktisaintek-berdampak.a30b8719.png') }}" alt="Diktisaintek Berdampak">
+                <img class="kg-logo-img" src="{{ asset('images/logos/unimal.png') }}" alt="Universitas Malikussaleh">
+                <img class="kg-logo-img" src="{{ asset('images/logos/Logo%20BLU%20Speed.png') }}" alt="BLU">
+                <img class="kg-logo-img" src="{{ asset('images/logos/tut-wuri-handayani-logo-with-white-text-png-b461.png') }}" alt="Kemendikbud">
+            </div>
             <span class="kg-kicker">Warisan budaya Tanoh Gayo</span>
             <h1>Keindahan yang dirajut dari alam dan kehidupan</h1>
             <p>Kenali Kerawang Gayo, seni hias khas Gayo yang tumbuh dari kedekatan masyarakat dengan alam, kebersamaan, dan nilai-nilai kehidupan.</p>
             <a class="kg-btn" href="#mengenal">Jelajahi kisahnya <i class="fas fa-arrow-down ms-2"></i></a>
-            <div class="small mt-3 text-white-50">Foto kain Kerawang Gayo: <a class="text-white-50" href="https://aceh.antaranews.com/foto/61362/kain-motif-kerawang-gayo" target="_blank" rel="noopener">ANTARA Foto</a></div>
         </div>
     </section>
 
@@ -38,8 +47,9 @@
             <div class="row g-4">
                 @forelse($products as $product)
                     <div class="col-sm-6 col-lg-4 kg-reveal" style="--kg-delay:{{ ($loop->index % 3) * 100 }}ms"><article class="kg-card">
+                        <a class="kg-card-detail-link" href="{{ route('kerawang.products.show', $product) }}" aria-label="Lihat detail {{ $product->name }}"></a>
                         @if($product->image_path)<img src="{{ asset('storage/'.$product->image_path) }}" alt="{{ $product->name }}">@elseif($product->image_url)<img src="{{ $product->image_url }}" alt="{{ $product->name }}" loading="lazy">@else<div style="height:230px;background:linear-gradient(135deg,#1e3a8a,#0ea5e9);display:grid;place-items:center;color:#dbeafe;font-size:3rem"><i class="fas fa-shirt"></i></div>@endif
-                        <div class="kg-card-body">@if($product->category)<span class="kg-pill">{{ $product->category }}</span>@endif<h3 class="mt-3">{{ $product->name }}</h3><p class="text-secondary">{{ \Illuminate\Support\Str::limit($product->description, 115) }}</p>@if($product->image_credit_url)<a class="small text-secondary" href="{{ $product->image_credit_url }}" target="_blank" rel="noopener">Sumber foto: {{ $product->image_credit ?: 'lihat sumber' }}</a><br>@endif<a class="kg-link d-inline-block mt-2" href="{{ route('kerawang.products.show', $product) }}">Lihat detail <i class="fas fa-arrow-right ms-1"></i></a></div>
+                        <div class="kg-card-body">@if($product->category)<span class="kg-pill">{{ $product->category }}</span>@endif<h3 class="mt-3">{{ $product->name }}</h3><p class="text-secondary mb-0">{{ \Illuminate\Support\Str::limit($product->description, 115) }}</p></div>
                     </article></div>
                 @empty
                     <div class="col-12"><div class="p-5 text-center rounded-4" style="background:#eef2ff;color:#64748b">Katalog sedang disiapkan. Karya pengrajin akan segera ditampilkan di sini.</div></div>

@@ -119,8 +119,11 @@
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container-fluid">
-            @if(request()->routeIs('kerawang.*'))
-                <a class="navbar-home-btn" href="{{ route('landing') }}" aria-label="Kembali ke halaman utama"><i class="fas fa-house"></i><span class="d-none d-sm-inline ms-2">Home</span></a>
+            @if(request()->routeIs('kerawang.artisans.show'))
+                <a class="navbar-home-btn" href="{{ route('kerawang.index') }}#pengrajin" aria-label="Kembali ke direktori pengrajin"><i class="fas fa-arrow-left"></i></a>
+            @endif
+            @if(request()->routeIs('kerawang.products.show'))
+                <a class="navbar-home-btn" href="{{ route('kerawang.index') }}#katalog" aria-label="Kembali ke katalog"><i class="fas fa-arrow-left"></i></a>
             @endif
             <a class="navbar-brand" href="{{ url('/') }}">
                 <i class="fas fa-medal me-2"></i>POP-BE

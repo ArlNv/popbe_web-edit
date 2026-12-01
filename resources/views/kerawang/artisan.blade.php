@@ -14,10 +14,6 @@
 
 <main class="kg-profile-page">
     <div class="container">
-        <a class="kg-profile-link d-inline-block mb-3" href="{{ route('kerawang.index') }}#pengrajin">
-            <i class="fas fa-arrow-left me-2"></i>Kembali ke direktori pengrajin
-        </a>
-
         <section>
             <div class="mb-4">
                 <span class="text-primary text-uppercase small fw-bold">Karya pengrajin</span>
